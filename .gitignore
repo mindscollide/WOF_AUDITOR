@@ -3,3 +3,8 @@ dist
 
 # All markdown docs (CLAUDE.md, notes, handoffs) are local-machine only — never committed
 *.md
+
+# Env files are local-machine only — never committed
+.env
+.env.*
+*.local
