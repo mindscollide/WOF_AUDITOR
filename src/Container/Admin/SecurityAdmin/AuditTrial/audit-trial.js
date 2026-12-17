@@ -238,10 +238,23 @@ const AuditTrial = () => {
       updatedValue: "13,500,000",
     },
   ];
+  // what each search box accepts: allowed characters and the longest entry
+  const FIELD_RULES = {
+    WOFCode: { allowed: /[^a-zA-Z0-9]/g, max: 6 }, // letters and digits
+    MisysCode: { allowed: /[^a-zA-Z0-9]/g, max: 6 }, // Bank Customer Code
+    NPLCode: { allowed: /[^a-zA-Z0-9]/g, max: 7 }, // Borrower NPL Code
+    LDAPAccount: { allowed: /[^a-zA-Z]/g, max: 100 }, // Action By: letters only
+  };
   const handleChange = (e) => {
+    const { name } = e.target;
+    const rule = FIELD_RULES[name];
+    // drop disallowed characters (also from pasted text) and cut to the limit
+    const value = rule
+      ? e.target.value.replace(rule.allowed, "").slice(0, rule.max)
+      : e.target.value;
     setState({
       ...State,
-      [e.target.name]: e.target.value,
+      [name]: value,
     });
   };
   //   for Date
@@ -348,7 +361,7 @@ const AuditTrial = () => {
           <TextField
             fullWidth
             name="MisysCode"
-            label="MISYS Customer Code"
+            label="Bank Customer Code"
             size="small"
             value={State.MisysCode}
             change={handleChange}
@@ -391,6 +404,8 @@ const AuditTrial = () => {
             label="Action on"
             width="400px"
             size="large"
+            // future dates can't be picked
+            DateRange={true}
             change={setDate}
             endvalue  ={
               State.DateFrom !== null && State.DateFrom !== ""

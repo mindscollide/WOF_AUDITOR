@@ -105,10 +105,17 @@ const UserAudit = () => {
   const handleCancel = () => {
     setIsModalVisible(false);
   };
+  // Action By / Action on User: letters only, at most 100 characters
+  const LETTERS_ONLY_FIELDS = ["UserLDAPAccount", "SecurityAdminLDAPAccount"];
   const handleChange = (e) => {
+    const { name } = e.target;
+    // drop other characters (also from pasted text) and cut to the limit
+    const value = LETTERS_ONLY_FIELDS.includes(name)
+      ? e.target.value.replace(/[^a-zA-Z]/g, "").slice(0, 100)
+      : e.target.value;
     setState({
       ...State,
-      [e.target.name]: e.target.value,
+      [name]: value,
     });
   };
   const handleForStatus = (e, value) => {
